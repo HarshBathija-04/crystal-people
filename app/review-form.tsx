@@ -80,7 +80,7 @@ export default function ReviewForm({ employeeId, month, saved, next }: Props) {
   );
 }
 
-function CheckResult({ check: { result, precedents }, stale }: { check: Check; stale: boolean }) {
+function CheckResult({ check: { scores, result, precedents }, stale }: { check: Check; stale: boolean }) {
   return (
     <div className={`check${stale ? " stale" : ""}`}>
       <h2>{stale ? "Check of your earlier draft" : "Check of your draft"}</h2>
@@ -90,7 +90,8 @@ function CheckResult({ check: { result, precedents }, stale }: { check: Check; s
         return (
           <div key={d} className={`finding ${f.status}`}>
             <h3>{LABEL[d]} <span>{STATUS[f.status]}</span></h3>
-            <p>{f.note}</p>
+            {f.status === "missing" && <p>Your comment gives no clear fact for this score.</p>}
+            {f.status === "conflict" && <p>You gave {scores[d]}, which means: {RUBRIC[d][scores[d] - 1]} But you wrote:</p>}
             {f.quote && <blockquote>{f.quote}</blockquote>}
             {past && (
               <details>

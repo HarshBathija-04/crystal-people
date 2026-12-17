@@ -40,9 +40,9 @@ export const sentences = (text: string) =>
   text.split(/(?<=[.!?])\s+|\n+/).map((s) => s.trim()).filter((s) => s.length > 3);
 
 /** Remove every known name before text leaves for the AI provider. */
-export function redact(text: string, names: string[]) {
+export function redact(text: string, names: string[], as = "[name]") {
   const parts = names.flatMap((n) => [n, ...n.split(" ")]).sort((a, b) => b.length - a.length);
-  return text.replace(new RegExp(`\\b(${parts.join("|")})\\b`, "gi"), "[name]");
+  return text.replace(new RegExp(`\\b(${parts.join("|")})\\b`, "gi"), as);
 }
 
 const flat = (s: string) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
@@ -54,7 +54,6 @@ export const isQuoted = (quote: string, source: string) =>
 export type Finding = {
   status: "backed" | "missing" | "conflict";
   quote: string;
-  note: string;
   precedent_id: number;
 };
 export type RawCheck = Record<Dimension, Finding> & {
@@ -71,7 +70,7 @@ export function verifyCheck(raw: RawCheck, draft: string, last: string, preceden
     if (!precedentIds.includes(f.precedent_id)) f.precedent_id = 0;
     if (f.status === "missing") f.quote = "";
     else if (!isQuoted(f.quote, draft)) {
-      out[d] = { status: "missing", quote: "", note: "No line in your comment clearly explains this score.", precedent_id: 0 };
+      out[d] = { status: "missing", quote: "", precedent_id: 0 };
       continue;
     }
     out[d] = f;

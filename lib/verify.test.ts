@@ -4,7 +4,7 @@ import { isQuoted, redact, sentences, verifyCheck, type Finding, type RawCheck }
 
 const draft = "No packing errors. Late twice, told in advance.";
 const last = "On time. Please label the shelf.";
-const f = (x: Partial<Finding>): Finding => ({ status: "backed", quote: "No packing errors", note: "n", precedent_id: 0, ...x });
+const f = (x: Partial<Finding>): Finding => ({ status: "backed", quote: "No packing errors", precedent_id: 0, ...x });
 const raw = (x: Partial<RawCheck>): RawCheck => ({
   quality: f({}), attendance: f({}), teamwork: f({}),
   last_ask: "Please label the shelf", last_ask_answered: false, question: "", ...x,

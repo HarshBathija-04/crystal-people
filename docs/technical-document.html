@@ -43,16 +43,17 @@
   <li>Postgres returns the two closest past sentences for each one, from other employees' reviews.</li>
   <li>All employee names are removed. The draft, rubric, last review and matched sentences go to the model.</li>
   <li>For each score the model answers: backed up, not explained, or does not match. It must quote the draft.</li>
-  <li>Code verifies the answer. A quote that is not in the draft is thrown out, and so is a past review that was not retrieved.</li>
+  <li>Code verifies the answer. A quote that is not in the draft is thrown out, and so is a past review that was not retrieved. A past review is shown only if its score differs.</li>
 </ol>
 <p>The first version stored one vector per comment. In testing, "missed four days without calling" did not find an earlier "absent four days without notice", because each comment covers three topics. One vector per sentence fixed that, and only the matching sentence is sent to the model.</p>
 <p>Employee questions use the same search, limited to that employee inside the SQL query. The prompt never holds another person's review. The latest two reviews and all monthly scores are always included, because search by meaning cannot answer "what changed last month?".</p>
 
 <h2>Keeping token use low</h2>
-<p>Groq's free tier allows 100 requests a day and 8,000 tokens a minute for this model. The check sends matched sentences, not full histories. It runs only when the manager asks, and the button stays off until the draft changes. Output is capped, and reasoning effort is set to low.</p>
+<p>Groq's free tier allows 100 requests a day and 8,000 tokens a minute for this model. The check sends matched sentences, not full histories. It runs only when the manager asks, and the button stays off until the draft changes. In tests with the real model, a check used about 1,000 tokens in and 300 to 600 out.</p>
 
 <h2>Safety and failure</h2>
 <ul>
+  <li>The model returns only a verdict, quotes and one question. The app writes the explanation from the rubric, because in testing the model kept hinting at a score.</li>
   <li>Saving never depends on AI. If Groq or the search index is down, the review is still stored.</li>
   <li>Row level security is on with no public policies, so the public Supabase key can read nothing.</li>
   <li>Every server action checks the role and the input again. An employee's id comes from the cookie, not from the request.</li>
