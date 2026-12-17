@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Figtree } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
+const figtree = Figtree({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Crystal People",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body className={archivo.className}>{children}</body>
+      <body className={figtree.className}>{children}</body>
     </html>
   );
 }

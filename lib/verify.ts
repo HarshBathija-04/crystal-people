@@ -75,6 +75,8 @@ export function verifyCheck(raw: RawCheck, draft: string, last: string, preceden
     }
     out[d] = f;
   }
-  if (!isQuoted(raw.last_ask, last)) out.last_ask = "";
+  // A fragment such as "offered to help" is a past action, not a request.
+  const request = /\bplease\b/i.test(raw.last_ask) || sentences(last).some((s) => flat(s).startsWith(flat(raw.last_ask)));
+  if (!isQuoted(raw.last_ask, last) || !request) out.last_ask = "";
   return out;
 }

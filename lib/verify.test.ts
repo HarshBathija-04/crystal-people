@@ -37,6 +37,12 @@ test("a precedent that was not retrieved is dropped, a real one is kept", () => 
   assert.equal(r.teamwork.precedent_id, 7);
 });
 
+test("a past action is not shown as a request", () => {
+  const past = "Learned the count and offered to cover for inventory. Send the list on Friday.";
+  assert.equal(verifyCheck(raw({ last_ask: "offered to cover for inventory" }), draft, past, []).last_ask, "");
+  assert.equal(verifyCheck(raw({ last_ask: "Send the list on Friday." }), draft, past, []).last_ask, "Send the list on Friday.");
+});
+
 test("an invented request from last month is dropped", () => {
   assert.equal(verifyCheck(raw({ last_ask: "Please be faster" }), draft, last, []).last_ask, "");
   assert.equal(verifyCheck(raw({}), draft, last, []).last_ask, "Please label the shelf");

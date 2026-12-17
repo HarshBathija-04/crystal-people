@@ -25,8 +25,8 @@ export const getPeople = async () =>
 export const getReviews = async (employeeId: string) =>
   must(await db().from("reviews").select(REVIEW).eq("employee_id", employeeId).order("month", { ascending: false })) as Review[];
 
-export const getMonth = async (month: string) =>
-  must(await db().from("reviews").select(REVIEW).eq("month", month)) as Review[];
+export const getSince = async (month: string) =>
+  must(await db().from("reviews").select(REVIEW).gte("month", month)) as Review[];
 
 /** The signed-in person. Demo login: the cookie holds an id, there is no password. */
 export async function currentUser(): Promise<Person | null> {
