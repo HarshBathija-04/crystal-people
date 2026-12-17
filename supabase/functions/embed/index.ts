@@ -3,15 +3,18 @@
 // deno-lint-ignore no-explicit-any
 const model = new (globalThis as any).Supabase.ai.Session("gte-small");
 
-const env = (name: string) => Deno.env.get(name) ?? "";
-const allowed = [
-  env("SUPABASE_SERVICE_ROLE_KEY"),
-  ...Object.values(JSON.parse(env("SUPABASE_SECRET_KEYS") || "{}")),
-].filter(Boolean);
+// A project can hold old (JWT) and new (sb_secret_) keys, so do not compare strings.
+// Only a secret key can read `people`, so let the database decide.
+async function isSecretKey(key: string | null) {
+  if (!key) return false;
+  const url = `${Deno.env.get("SUPABASE_URL")}/rest/v1/people?select=id&limit=1`;
+  const res = await fetch(url, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+  await res.body?.cancel();
+  return res.ok;
+}
 
 Deno.serve(async (req) => {
-  // The gateway JWT check is off because new secret keys are not JWTs, so check here.
-  if (!allowed.includes(req.headers.get("apikey") ?? "")) {
+  if (!(await isSecretKey(req.headers.get("apikey")))) {
     return new Response("Unauthorized", { status: 401 });
   }
   const { texts } = await req.json();
