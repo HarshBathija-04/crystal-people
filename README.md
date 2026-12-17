@@ -1,5 +1,7 @@
 # Crystal People (Lite)
 
+Live demo: https://crystal-people-one.vercel.app
+
 Monthly performance check-ins for a team of 20. Built with Next.js, Supabase and Groq.
 
 - **Manager:** scores an employee from 1 to 5 on output quality, attendance and teamwork, writes a comment, and submits. Before submitting, the manager can ask AI to check the draft.
@@ -38,7 +40,7 @@ npm run dev
    ```
 
 2. Put the project URL, secret key and Groq key in `.env.local`, and run `npm run embed` once.
-3. Import the GitHub repository in Vercel and add the same three variables.
+3. Run `npx vercel link`, add the same three variables with `npx vercel env add`, then run `npx vercel deploy --prod`.
 
 ## Where things are
 
