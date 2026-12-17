@@ -45,6 +45,8 @@ npm run dev
 | Path | What it does |
 | --- | --- |
 | `app/page.tsx` | Login, manager page and employee page |
+| `app/recorder.tsx` | Score history, drawn like a cold room chart recorder. It moves live while a manager scores |
+| `components/react-bits` | Score control, status mark and counter from [React Bits](https://reactbits.dev), under its own licence |
 | `app/actions.ts` | Every write and AI call, with role and input checks |
 | `lib/ai.ts` | Prompts, retrieval and the Groq call |
 | `lib/verify.ts` | Rubric, name removal, and the rules that block unproven AI claims |
